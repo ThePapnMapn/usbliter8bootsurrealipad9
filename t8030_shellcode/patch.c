@@ -30,6 +30,12 @@ void rom_patchup(void) {
     SET32(ROM_NEW_PA + 0x7458, 0xb9400000); // ldr w0, [x0]
     SET32(ROM_NEW_PA + 0x745c, 0xd65f03c0); // ret
     SET32(ROM_NEW_PA + 0x7460, LOAD_AREA_SIZE);
+    
+    /* iPad9th USB PHY/re-enumeration */
+    SET32(ROM_NEW_PA + 0x763C, NOP);
+    SET32(ROM_NEW_PA + 0x7644, 0x52800008); // mov w8, #0
+    SET32(ROM_NEW_PA + 0x766C, NOP);
+    SET32(ROM_NEW_PA + 0x795C, NOP);
 
     /* keep ROM remap */
     SET32(ROM_NEW_PA + 0x7550, arm64_assemble_bl(ROM_BASE + 0x7550, tramp_func_off(&restore_rom_table)));
